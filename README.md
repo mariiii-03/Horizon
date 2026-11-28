@@ -190,7 +190,7 @@ Do not commit `.env` to version control. `DEMO_KEY` works for trying things out 
 3. Open a pull request and fill in the template. CI runs lint, type check, format check and build; Vercel posts a preview link.
 4. A code owner reviews (see `.github/CODEOWNERS`). Squash and merge once approved.
 
-Run `npm run format` before pushing so the format check passes.
+Run `npm run format` before pushing so that the format check passes.
 
 ---
 
