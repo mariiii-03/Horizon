@@ -141,7 +141,11 @@ async function main() {
 
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Exoplanet Archive returned ${res.status}`);
-  const rows = (await res.json()) as ArchiveRow[];
+  const payload: unknown = await res.json();
+  if (!Array.isArray(payload) || payload.length === 0) {
+    throw new Error("Exoplanet Archive returned no rows; keeping the existing dataset unchanged.");
+  }
+  const rows = payload as ArchiveRow[];
 
   const missing = Object.keys(CURATED).filter((n) => !rows.some((r) => r.pl_name === n));
   if (missing.length) console.warn(`Not found in the archive: ${missing.join(", ")}`);
